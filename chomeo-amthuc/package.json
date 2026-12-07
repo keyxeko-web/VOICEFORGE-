@@ -9,12 +9,15 @@
   },
   "private": true,
   "dependencies": {
+    "@react-three/fiber": "^9.1.0",
     "@remotion/cli": "4.0.536",
     "@remotion/google-fonts": "4.0.536",
+    "@remotion/three": "^4.0.536",
     "@remotion/transitions": "4.0.536",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.536"
+    "remotion": "4.0.536",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.536",
