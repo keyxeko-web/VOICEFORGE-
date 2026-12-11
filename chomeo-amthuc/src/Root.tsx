@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { Film } from "./Film";
 import { Character3D } from "./three/Character3D";
+import { ShadowPuppet } from "./shadow/ShadowPuppet";
 import { FPS, WIDTH, HEIGHT } from "./theme";
 
 export const RemotionRoot: React.FC = () => {
@@ -22,6 +23,23 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
+      />
+      <Composition
+        id="ShadowPuppet"
+        component={ShadowPuppet}
+        durationInFrames={150}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="ShadowPuppetBare"
+        component={ShadowPuppet}
+        durationInFrames={1}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{ bare: true }}
       />
     </>
   );
