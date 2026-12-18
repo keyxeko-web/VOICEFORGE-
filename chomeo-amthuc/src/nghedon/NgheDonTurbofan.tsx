@@ -1,18 +1,19 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
 import { fontFamily } from "../fonts";
 
 // phu de tung cum, *HL* = tu nhan manh
 type Beat = { t: number; pre: string; hl: string; post: string };
+// moc thoi gian khop voi giong doc (ElevenLabs word timestamps)
 const BEATS: Beat[] = [
   { t: 0.0, pre: "", hl: "Nghe đồn…", post: "" },
-  { t: 1.1, pre: "một chiếc ", hl: "MÁY BAY", post: " 400 tấn" },
-  { t: 2.7, pre: "vẫn ", hl: "BAY", post: " được là nhờ cỗ máy này" },
-  { t: 4.3, pre: "Động cơ ", hl: "TURBOFAN", post: "" },
-  { t: 5.5, pre: "quạt khổng lồ ", hl: "HÚT KHÍ", post: " vào" },
-  { t: 6.7, pre: "nén — đốt — ", hl: "PHỤT", post: " ra sau" },
-  { t: 8.0, pre: "sinh ", hl: "LỰC ĐẨY", post: " ~330 kN" },
-  { t: 9.1, pre: "đẩy 400 tấn ", hl: "LÊN TRỜI", post: " ✈️" },
+  { t: 0.86, pre: "chiếc ", hl: "MÁY BAY", post: " 400 tấn" },
+  { t: 1.9, pre: "vẫn ", hl: "BAY", post: " được nhờ cỗ máy này" },
+  { t: 3.37, pre: "Quạt khổng lồ ", hl: "HÚT KHÍ", post: "" },
+  { t: 4.76, pre: "nén — ", hl: "ĐỐT CHÁY", post: "" },
+  { t: 5.77, pre: "", hl: "PHỤT", post: " mạnh ra sau" },
+  { t: 6.98, pre: "sinh ", hl: "LỰC ĐẨY", post: " ~330 kN" },
+  { t: 7.92, pre: "nâng 400 tấn ", hl: "LÊN TRỜI", post: " ✈️" },
 ];
 
 const GOLD = "#f4b53b";
@@ -34,6 +35,8 @@ export const NgheDonTurbofan: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "#0e1116" }}>
+      <Audio src={staticFile("vo.mp3")} />
+      <Audio src={staticFile("music.mp3")} volume={0.42} />
       {/* nen tham + quang am */}
       <AbsoluteFill style={{ background: "radial-gradient(62% 40% at 50% 40%, #20262f 0%, #0e1116 70%)" }} />
       <AbsoluteFill style={{ opacity: fade }}>
