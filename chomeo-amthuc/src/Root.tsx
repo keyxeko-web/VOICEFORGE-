@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { Film } from "./Film";
 import { Character3D } from "./three/Character3D";
 import { ShadowPuppet } from "./shadow/ShadowPuppet";
+import { NgheDonTurbofan } from "./nghedon/NgheDonTurbofan";
 import { FPS, WIDTH, HEIGHT } from "./theme";
 
 export const RemotionRoot: React.FC = () => {
@@ -40,6 +41,14 @@ export const RemotionRoot: React.FC = () => {
         width={WIDTH}
         height={HEIGHT}
         defaultProps={{ bare: true }}
+      />
+      <Composition
+        id="NgheDonTurbofan"
+        component={NgheDonTurbofan}
+        durationInFrames={300}
+        fps={30}
+        width={WIDTH}
+        height={HEIGHT}
       />
     </>
   );
